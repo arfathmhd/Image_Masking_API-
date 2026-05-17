@@ -61,7 +61,10 @@ async def mask_background(
     """
     # Parse color
     try:
-        target_color = json.loads(color)
+        color_str = color.strip()
+        if not color_str.startswith("["):
+            color_str = f"[{color_str}]"
+        target_color = json.loads(color_str)
         if not isinstance(target_color, list) or len(target_color) != 3:
             raise ValueError
         r_t, g_t, b_t = (int(c) for c in target_color)
@@ -135,7 +138,10 @@ async def mask_polygon(
     """
     # Parse polygon points
     try:
-        raw = json.loads(points)
+        points_str = points.strip()
+        if not points_str.startswith("["):
+            points_str = f"[{points_str}]"
+        raw = json.loads(points_str)
         if not isinstance(raw, list) or len(raw) < 3:
             raise ValueError("At least 3 points are required to form a polygon.")
         polygon = [tuple(int(v) for v in pt) for pt in raw]
